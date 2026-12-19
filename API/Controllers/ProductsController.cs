@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using ECommerce.Common.DTOs;
 using ECommerce.Common.Interface;
+using Microsoft.AspNetCore.Authorization;
 
 namespace ECommerce.API.Controllers
 {
@@ -17,7 +18,7 @@ namespace ECommerce.API.Controllers
                 _productService=productService;
                 _productRepository = productRepository;
             }
-        [HttpGet("id")]
+        [HttpGet("{id}")]
         public async Task<IActionResult> GetById (int id)
         {
             return Ok(await _productRepository.GetByIdAsync(id));
@@ -27,6 +28,7 @@ namespace ECommerce.API.Controllers
         {
             return Ok(await _productRepository.GetAllAsync().ToListAsync());
         }
+        [Authorize(Roles = "Admin")]
         [HttpPost]
         public async Task<IActionResult> Create([FromBody] ProductDTO product)
         {

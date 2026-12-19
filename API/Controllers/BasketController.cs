@@ -26,7 +26,7 @@ namespace ECommerce.API.Controllers
         public async Task<ActionResult<CustomerBasket>> GetBasket()
         {
             var customerId = GetCustomerId();
-            var findCurrentUser=_userRepository.FindByIdAsync(customerId);
+            var findCurrentUser=await _userRepository.FindByIdAsync(customerId);
             if(findCurrentUser==null)
             {
                 return Unauthorized("User is not active.");
