@@ -94,10 +94,12 @@ namespace E_COMMERSE.API.Controllers
             };
             return BaseResponse<UserDTO>.Success(res);
         }
-
+        [Authorize]
         [HttpPatch()]
         public async Task<BaseResponse<UserDTO>>ChangePassword(ChangePasswordDto changePasswordDto)
         {
+               if (changePasswordDto.NewPassword != changePasswordDto.ConfirmNewPassword)
+                return BaseResponse<UserDTO>.Error("New password and confirmation do not match");
 
             var userId = GetCustomerId();
             var user = await _userManager.FindByIdAsync(userId);
@@ -119,5 +121,7 @@ namespace E_COMMERSE.API.Controllers
             return BaseResponse<UserDTO>.Success(res);
             
         }
+
+      
     }
 }

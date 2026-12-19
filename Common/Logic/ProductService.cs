@@ -2,7 +2,6 @@ using ECommerce.Common.Interface;
 using ECommerce.Infrastructure.Interface;
 using ECommerce.Core.Entities;
 using ECommerce.Common.DTOs;
-using ECommerce.Infrastructure.Data;
 
 namespace ECommerce.Common.Logic
 {
@@ -13,7 +12,7 @@ namespace ECommerce.Common.Logic
         {
             _productRepository = productRepository; 
         
-       }
+        }
          public async Task<Product> CreateProductAsync(ProductDTO product)
          {
             var newProduct = new Product
@@ -23,8 +22,7 @@ namespace ECommerce.Common.Logic
                 Price= product.Price,
                 PictureUrl= product.PictureUrl,
             };
-              return await _productRepository.AddAsync(newProduct);
-
+             return await _productRepository.AddAsync(newProduct);
          }
     }
 }
